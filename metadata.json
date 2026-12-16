@@ -1,0 +1,10 @@
+{
+  "name": "Remix Motocromo",
+  "description": "Escanea motos reales con IA, descubre su rareza y colecciona cromos digitales en tu garaje.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

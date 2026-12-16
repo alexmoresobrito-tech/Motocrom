@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14141F" />
+      <stop offset="55%" stop-color="#0A0A0F" />
+      <stop offset="100%" stop-color="#0E0916" />
+    </linearGradient>
+    <linearGradient id="neonGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF1E42" />
+      <stop offset="50%" stop-color="#E11D74" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+    <linearGradient id="rimGlow" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF1E42" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#9333EA" stop-opacity="0.35" />
+    </linearGradient>
+  </defs>
+
+  <!-- Full dark sporty background -->
+  <rect width="512" height="512" fill="url(#bgGrad)" />
+
+  <!-- Subtle outer neon ring -->
+  <circle cx="256" cy="256" r="204" fill="none" stroke="url(#rimGlow)" stroke-width="6" />
+  <circle cx="256" cy="256" r="184" fill="#0D0D14" stroke="url(#neonGrad)" stroke-width="10" />
+
+  <!-- Corner viewfinder accents -->
+  <path d="M92 146 V104 H134" fill="none" stroke="#FF1E42" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M378 104 H420 V146" fill="none" stroke="#FF1E42" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M92 366 V408 H134" fill="none" stroke="#A855F7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M378 408 H420 V366" fill="none" stroke="#A855F7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Stylized sport motorcycle emblem -->
+  <circle cx="164" cy="306" r="44" fill="none" stroke="#F4F4F6" stroke-width="18" />
+  <circle cx="164" cy="306" r="14" fill="#FF1E42" />
+  <circle cx="348" cy="306" r="44" fill="none" stroke="#F4F4F6" stroke-width="18" />
+  <circle cx="348" cy="306" r="14" fill="#A855F7" />
+
+  <!-- Chassis, tank and fairing silhouette -->
+  <path
+    d="M164 306 L214 236 L278 232 L322 192 L352 204 L318 240 L348 306 M214 236 L144 224 M236 276 L296 276 L310 232"
+    fill="none"
+    stroke="url(#neonGrad)"
+    stroke-width="20"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Aerodynamic visor highlight -->
+  <path
+    d="M286 196 C306 178, 330 178, 346 194"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="10"
+    stroke-linecap="round"
+    opacity="0.9"
+  />
+</svg>

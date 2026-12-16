@@ -1,0 +1,176 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #09090D;
+    color: #F4F4F6;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* 3D Card Flip Utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Animated Legendary Gold Frame */
+@property --legendary-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes legendary-spin {
+  0% {
+    --legendary-angle: 0deg;
+  }
+  100% {
+    --legendary-angle: 360deg;
+  }
+}
+
+@keyframes holo-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  50%, 100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+@keyframes pack-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes card-reveal-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.76) rotateY(90deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.03) rotateY(-6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateY(0deg);
+  }
+}
+
+.legendary-border-animated {
+  background: conic-gradient(
+    from var(--legendary-angle),
+    #b45309 0deg,
+    #fde047 65deg,
+    #fff7d6 95deg,
+    #f59e0b 145deg,
+    #ea580c 210deg,
+    #fde047 280deg,
+    #fff7d6 315deg,
+    #b45309 360deg
+  );
+  animation: legendary-spin 4s linear infinite;
+}
+
+.legendary-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(253, 224, 71, 0.18),
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  pointer-events: none;
+  animation: holo-sweep 4.5s ease-in-out infinite;
+}
+
+.card-reveal-anim {
+  animation: card-reveal-pop 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes xp-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.xp-pop-anim {
+  animation: xp-pop-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pack-idle-anim {
+  animation: pack-pulse 2.2s ease-in-out infinite;
+}
+
+/* Carbon grid subtle texture */
+.bg-asphalt-grid {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 30, 66, 0.08), transparent 55%),
+    radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.08), transparent 45%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+/* Safe area bottom padding */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legendary-border-animated,
+  .legendary-sheen::after,
+  .card-reveal-anim,
+  .pack-idle-anim,
+  .xp-pop-anim {
+    animation: none !important;
+  }
+}
